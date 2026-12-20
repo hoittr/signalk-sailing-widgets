@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.0
+
+- New Wind (small) widget, 1x1: the boat-relative wind dial with both needles, the fading bands and apparent wind speed, without the corner readouts or dial numbers.
+
 ## 1.0.0
 
 First release, for the Widget Panel in Freeboard-SK 3.6.0 and later (tested with Freeboard-SK 3.6.0 and Signal K Server 2.38.0).

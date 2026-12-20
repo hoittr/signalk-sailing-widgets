@@ -104,6 +104,7 @@ describe('manifest and resource provider', () => {
       ['autopilot', '2x2', `${PREFIX}/autopilot/index.html`, 'autopilot-config', 'iframe'],
       ['autopilot-wide', '2x1', `${PREFIX}/autopilot/index.html`, 'autopilot-config', 'iframe'],
       ['wind', '2x2', `${PREFIX}/wind/index.html`, 'wind-config', 'iframe'],
+      ['wind-small', '1x1', `${PREFIX}/wind/small.html`, 'wind-config', 'iframe'],
       ['wx-wind', '2x1', `${PREFIX}/weather/index.html?kind=wind`, 'wx-config', 'iframe'],
       ['wx-waves', '2x1', `${PREFIX}/weather/index.html?kind=waves`, 'wx-config', 'iframe'],
       ['wx-info', '2x1', `${PREFIX}/weather/index.html?kind=info`, 'wx-config', 'iframe']

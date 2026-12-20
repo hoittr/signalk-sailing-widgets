@@ -238,3 +238,17 @@ test('render can be called directly; stop ends polling', async () => {
   await advance(5000)
   assert.equal(calls.length, n)
 })
+
+test('the 1x1 page (small.html) renders the same dial with the compact class', async () => {
+  unloadPage()
+  loadPage('wind/small.html')
+  calls = fakeFetch(() => reply({}))
+  await start()
+  assert.ok(document.documentElement.classList.contains('compact'))
+  assert.equal(document.querySelectorAll('#ring line').length, 36)
+  await push({ awa: rad(-40), aws: 8, sog: 3 })
+  assert.equal($('aws').textContent, (8 * 1.943844).toFixed(1))
+  assert.equal(off('aNeedle'), false)
+  assert.equal(off('tNeedle'), false)
+  assert.equal(rotation('aNeedle'), -40)
+})

@@ -54,6 +54,7 @@ const manifest = () => ({
     { id: 'autopilot', title: 'Autopilot', type: 'iframe', url: url('autopilot/index.html'), size: '2x2', configPanel: 'autopilot-config' },
     { id: 'autopilot-wide', title: 'Autopilot (wide)', type: 'iframe', url: url('autopilot/index.html'), size: '2x1', configPanel: 'autopilot-config' },
     { id: 'wind', title: 'Wind', type: 'iframe', url: url('wind/index.html'), size: '2x2', configPanel: 'wind-config' },
+    { id: 'wind-small', title: 'Wind (small)', type: 'iframe', url: url('wind/small.html'), size: '1x1', configPanel: 'wind-config' },
     { id: 'wx-wind', title: 'Wind forecast', type: 'iframe', url: url('weather/index.html?kind=wind'), size: '2x1', configPanel: 'wx-config' },
     { id: 'wx-waves', title: 'Wave forecast', type: 'iframe', url: url('weather/index.html?kind=waves'), size: '2x1', configPanel: 'wx-config' },
     { id: 'wx-info', title: 'Weather info', type: 'iframe', url: url('weather/index.html?kind=info'), size: '2x1', configPanel: 'wx-config' }

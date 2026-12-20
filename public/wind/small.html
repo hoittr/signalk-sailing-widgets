@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en" class="compact">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wind (small)</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="card">
+  <svg id="dial" viewBox="-100 -100 200 200" role="img" aria-label="Wind relative to the bow">
+    <path id="tBand" class="band true" />
+    <path id="aBand" class="band app" />
+    <g id="ring"></g>
+    <path class="hull" d="M0,-34 C13,-22 15,0 13,30 L-13,30 C-15,0 -13,-22 0,-34 Z" />
+    <g id="tNeedle" class="needle true"><path d="M0,-97 L7,-80 L2,-70 L-2,-70 L-7,-80 Z" /></g>
+    <g id="aNeedle" class="needle app"><path d="M0,-97 L9,-82 L2.2,-50 L-2.2,-50 L-9,-82 Z" /></g>
+    <text id="aws" class="big" x="0" y="6">—</text>
+    <text class="unit" x="0" y="24">kn</text>
+  </svg>
+  <div class="corner tl"><small>AWA</small><b id="awa">—</b></div>
+  <div class="corner tr"><small>TWS</small><b id="tws">—</b></div>
+  <div class="corner bl"><small>TWA</small><b id="twa">—</b></div>
+  <div class="corner br"><small id="note"></small></div>
+</main>
+<script type="module" src="main.js"></script>
+</body>
+</html>
