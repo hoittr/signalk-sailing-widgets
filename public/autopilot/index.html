@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Autopilot</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="card" class="offline">
+  <header>
+    <span id="state">—</span>
+    <span id="msg" role="status" aria-live="polite"></span>
+  </header>
+  <section class="headings">
+    <div class="hdg"><span id="hdg">—</span><small>°M</small></div>
+    <div class="tgt"><small id="tgtLabel">Target</small><span id="tgt">—</span></div>
+  </section>
+  <section class="rudder" aria-label="Rudder angle">
+    <div class="track"><div id="fill"></div><i></i></div>
+    <div class="rlabel"><span>P</span><span id="rud">—</span><span>S</span></div>
+  </section>
+  <div class="controls">
+  <section class="adjust">
+    <button data-step="-10" disabled>−10</button>
+    <button data-step="-1" disabled>−1</button>
+    <button data-step="1" disabled>+1</button>
+    <button data-step="10" disabled>+10</button>
+  </section>
+  <section class="modes">
+    <button id="standby" disabled>Standby</button>
+    <button id="auto" disabled>Auto</button>
+  </section>
+  </div>
+</main>
+<script type="module" src="main.js"></script>
+</body>
+</html>

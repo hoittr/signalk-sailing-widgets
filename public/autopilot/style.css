@@ -1,0 +1,71 @@
+:root { --alpha: 88%; --accent: #2fa36b; --port: #d9534f; --stbd: #2fa36b; --warn: #e0a030; color-scheme: dark; }
+* { box-sizing: border-box; margin: 0; }
+html, body { height: 100%; background: transparent; overflow: hidden; }
+body { font: 500 14px/1.1 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: CanvasText; -webkit-user-select: none; user-select: none; }
+#card {
+  height: 100%; display: flex; flex-direction: column; gap: 4%;
+  padding: clamp(6px, 4vmin, 16px);
+  background: color-mix(in srgb, Canvas var(--alpha), transparent);
+  border: 0; border-radius: 0;
+  font-variant-numeric: tabular-nums;
+}
+header { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: clamp(10px, 4.2vmin, 15px); letter-spacing: .08em; text-transform: uppercase; }
+#state { font-weight: 700; opacity: .6; }
+.engaged #state { color: var(--accent); opacity: 1; }
+.offline #state { color: var(--warn); opacity: 1; }
+#msg { font-size: .85em; letter-spacing: 0; text-transform: none; opacity: .85; text-align: right; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+#msg.error { color: var(--warn); opacity: 1; }
+.headings { display: flex; justify-content: space-between; align-items: center; flex: 1 1 auto; min-height: 0; }
+.hdg { font-size: clamp(22px, 19vmin, 84px); font-weight: 300; line-height: .9; }
+.hdg small { font-size: .3em; opacity: .55; margin-left: .1em; vertical-align: top; }
+.tgt { display: flex; flex-direction: column; align-items: flex-end; font-size: clamp(14px, 9vmin, 40px); font-weight: 400; }
+.tgt small { font-size: clamp(9px, 3.4vmin, 13px); opacity: .55; text-transform: uppercase; letter-spacing: .08em; margin-bottom: 2px; }
+.standby .tgt, .offline .tgt { opacity: .25; }
+.rudder { display: flex; flex-direction: column; gap: 3px; }
+.track { position: relative; height: clamp(4px, 2.2vmin, 8px); background: color-mix(in srgb, CanvasText 14%, transparent); border-radius: 99px; }
+.track i { position: absolute; left: 50%; top: -3px; bottom: -3px; width: 2px; margin-left: -1px; background: CanvasText; opacity: .5; }
+#fill { position: absolute; top: 0; bottom: 0; left: 50%; width: 0; border-radius: 99px; }
+.rlabel { display: flex; justify-content: space-between; font-size: clamp(9px, 3.6vmin, 13px); opacity: .7; }
+#rud { opacity: 1; font-weight: 600; }
+.adjust, .modes { display: grid; gap: clamp(3px, 1.6vmin, 8px); }
+.adjust { grid-template-columns: repeat(4, 1fr); }
+.modes { grid-template-columns: 1fr 1fr; }
+button {
+  font: inherit; font-size: clamp(12px, 5.6vmin, 22px); font-weight: 600; color: inherit;
+  min-height: clamp(28px, 13vmin, 56px); padding: 0 4px;
+  border: 0; outline: 0; border-radius: clamp(4px, 1.6vmin, 8px);
+  background: color-mix(in srgb, CanvasText 10%, transparent);
+  touch-action: manipulation; cursor: pointer; -webkit-tap-highlight-color: transparent;
+}
+button:active:not(:disabled) { background: color-mix(in srgb, CanvasText 24%, transparent); }
+button:focus-visible { box-shadow: inset 0 0 0 2px var(--accent); }
+button:disabled { opacity: .3; cursor: default; }
+button.busy { opacity: .55; }
+.modes button { font-size: clamp(11px, 4.6vmin, 18px); text-transform: uppercase; letter-spacing: .06em; }
+#auto.on { background: var(--accent); color: #fff; opacity: 1; }
+#standby.on { background: color-mix(in srgb, CanvasText 22%, transparent); opacity: 1; }
+.controls { display: flex; flex-direction: column; gap: clamp(3px, 1.6vmin, 8px); }
+/* Wide, short widgets (2x1): state, heading and target on one line, all buttons in one row */
+@media (min-aspect-ratio: 3/2) and (max-height: 260px) {
+  #card { display: grid; grid-template-columns: 1fr auto 1fr; grid-template-rows: auto auto 1fr; align-items: center; gap: 4px 8px; padding: 6px 8px; }
+  header { flex-direction: column; align-items: flex-start; gap: 1px; font-size: clamp(9px, 9vh, 13px); }
+  #msg { text-align: left; max-width: 100%; }
+  .headings { display: contents; }
+  .hdg { font-size: clamp(18px, 30vh, 40px); justify-self: center; }
+  .tgt { justify-self: end; font-size: clamp(13px, 17vh, 24px); }
+  .tgt small { display: none; }
+  .rudder, .controls { grid-column: 1 / -1; }
+  .rlabel { font-size: clamp(8px, 9vh, 12px); }
+  .controls { display: grid; grid-template-columns: minmax(0, 1.5fr) repeat(4, minmax(0, 1fr)) minmax(0, 1.5fr); gap: 3px; align-self: stretch; }
+  .adjust, .modes { display: contents; }
+  #standby { order: -1; } #auto { order: 1; }
+  button, .modes button { min-height: 0; height: 100%; font-size: clamp(10px, 13vh, 16px); }
+  button { padding: 0 2px; overflow: hidden; }
+  .modes button { font-size: clamp(8px, min(10vh, 3.4vw), 13px); letter-spacing: 0; }
+}
+/* Night vision: red on black, nothing bright */
+.night { --accent: #a01818; --port: #7a1010; --stbd: #a01818; --warn: #c02020; color-scheme: dark; }
+.night body, .night #card { color: #c02020; }
+.night #card { background: color-mix(in srgb, #000 var(--alpha), transparent); }
+.night button { background: rgba(160, 20, 20, .16); }
+.night #auto.on { color: #000; }

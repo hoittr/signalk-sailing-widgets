@@ -1,0 +1,36 @@
+:root { --alpha: 88%; --app: #f0a030; --true: #4da3ff; --port: #d9534f; --stbd: #2fa36b; color-scheme: dark; }
+* { box-sizing: border-box; margin: 0; }
+html, body { height: 100%; background: transparent; overflow: hidden; }
+body { font: 500 14px/1.1 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: CanvasText; -webkit-user-select: none; user-select: none; }
+#card { position: relative; height: 100%;
+  background: color-mix(in srgb, Canvas var(--alpha), transparent); border: 0; font-variant-numeric: tabular-nums; }
+#dial { position: absolute; inset: 2.5vmin; width: calc(100% - 5vmin); height: calc(100% - 5vmin); }
+.track { fill: none; stroke: color-mix(in srgb, CanvasText 13%, transparent); stroke-width: 9; }
+.zone { fill: none; stroke-width: 9; opacity: .75; }
+.zone.port { stroke: var(--port); } .zone.stbd { stroke: var(--stbd); }
+.tick { stroke: CanvasText; stroke-width: 1; opacity: .45; }
+.tick.major { stroke-width: 1.8; opacity: .8; }
+.tick.bow { stroke-width: 3; opacity: 1; }
+.lbl { fill: CanvasText; opacity: .65; font-size: 9px; text-anchor: middle; dominant-baseline: central; }
+.band { fill: none; stroke-linecap: butt; }
+.band { stroke: none; }
+.band.app { fill: var(--app); opacity: .38; }
+.band.true { fill: var(--true); opacity: .3; }
+.hull { fill: none; stroke: CanvasText; stroke-width: 1.4; opacity: .22; }
+.needle { transition: transform .45s ease-out, opacity .3s; }
+.needle.app { fill: var(--app); }
+.needle.true { fill: var(--true); }
+.needle.off { opacity: 0; }
+.big { fill: CanvasText; font-size: 26px; font-weight: 300; text-anchor: middle; }
+.unit { fill: CanvasText; opacity: .5; font-size: 7.5px; text-anchor: middle; letter-spacing: .06em; text-transform: uppercase; }
+.corner { position: absolute; display: flex; flex-direction: column; gap: 1px; font-size: clamp(11px, 6.4vmin, 26px); font-weight: 600; pointer-events: none; }
+.corner small { font-size: clamp(8px, 3.3vmin, 12px); font-weight: 600; letter-spacing: .08em; opacity: .55; }
+.tl { top: 3vmin; left: 3.5vmin; } .tr { top: 3vmin; right: 3.5vmin; align-items: flex-end; }
+.bl { bottom: 3vmin; left: 3.5vmin; } .br { bottom: 3vmin; right: 3.5vmin; align-items: flex-end; }
+.tl b { color: var(--app); } .tr b, .bl b { color: var(--true); }
+#note { letter-spacing: 0; font-weight: 500; }
+.night { --app: #d02020; --true: #801010; --port: #701010; --stbd: #a01818; }
+.night body { color: #c02020; }
+.night #card { background: color-mix(in srgb, #000 var(--alpha), transparent); }
+.night .big, .night .lbl, .night .unit { fill: #c02020; }
+.night .tick, .night .hull { stroke: #c02020; }

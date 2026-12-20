@@ -1,0 +1,37 @@
+:root { --alpha: 88%; --wind: #3a8ee8; --wave: #26a395; --cape: #d68a1e; --muted: color-mix(in srgb, CanvasText 55%, transparent); color-scheme: dark; }
+* { box-sizing: border-box; margin: 0; }
+html, body { height: 100%; background: transparent; overflow: hidden; }
+body { font: 500 14px/1.1 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: CanvasText; -webkit-user-select: none; user-select: none; }
+#card { height: 100%; display: flex; gap: 3%; padding: clamp(6px, 4vh, 12px) clamp(6px, 2.4vw, 12px);
+  background: color-mix(in srgb, Canvas var(--alpha), transparent); border: 0; font-variant-numeric: tabular-nums; }
+#now { flex: 0 0 31%; display: flex; flex-direction: column; justify-content: space-between; min-width: 0; }
+#chartBox { flex: 1 1 auto; min-width: 0; position: relative; }
+#chart { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; touch-action: none; }
+#tiles { display: none; }
+.kind-info #now, .kind-info #chartBox { display: none; }
+.kind-info #tiles { flex: 1; display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: 1fr 1fr; gap: clamp(3px, 1.4vw, 8px) clamp(6px, 2.4vw, 14px); }
+.label { font-size: clamp(8px, 7.5vh, 12px); font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.when { font-size: clamp(8px, 7vh, 11px); color: var(--muted); white-space: nowrap; }
+.when.pinned { color: CanvasText; }
+.big { font-size: clamp(20px, 27vh, 44px); font-weight: 300; line-height: .95; white-space: nowrap; }
+.big small { font-size: .38em; font-weight: 500; color: var(--muted); margin-left: .12em; }
+.sub { font-size: clamp(10px, 10vh, 16px); font-weight: 600; white-space: nowrap; display: flex; align-items: center; gap: .3em; }
+.sub .dim { color: var(--muted); font-weight: 500; }
+.arrow { display: inline-block; width: 1em; height: 1em; }
+.kind-wind .big { color: var(--wind); } .kind-waves .big { color: var(--wave); }
+.tile { display: flex; flex-direction: column; justify-content: center; gap: 2px; min-width: 0; }
+.tile .v { font-size: clamp(14px, 15vh, 26px); font-weight: 400; white-space: nowrap; }
+.tile .v small { font-size: .55em; color: var(--muted); margin-left: .1em; }
+.tile .d { font-size: clamp(8px, 7vh, 11px); color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tile.alert .v { color: var(--cape); }
+.axis text { fill: var(--muted); font-size: 9px; }
+.axis line { stroke: CanvasText; opacity: .12; }
+.axis .day { opacity: .3; }
+.cross { stroke: CanvasText; stroke-width: 1; opacity: .7; }
+.peak { fill: CanvasText; font-size: 9px; font-weight: 600; }
+.legend { font-size: 9px; font-weight: 600; }
+.msg { fill: var(--muted); font-size: 11px; text-anchor: middle; }
+.night { --wind: #a01818; --wave: #801010; --cape: #c02020; --muted: rgba(192, 32, 32, .6); }
+.night body { color: #c02020; }
+.night #card { background: color-mix(in srgb, #000 var(--alpha), transparent); }
+.night .axis line, .night .cross { stroke: #c02020; } .night .peak { fill: #c02020; }
