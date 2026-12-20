@@ -1,12 +1,12 @@
 {
   "name": "signalk-sailing-widgets",
   "version": "1.0.0",
-  "description": "Autopilot, wind and weather forecast widgets for Freeboard-SK and other Signal K chart plotters with plotter extensions.",
+  "description": "Autopilot, boat-relative wind and weather forecast widgets for the Freeboard-SK 3.6+ Widget Panel.",
   "main": "index.js",
   "files": [
     "index.js",
     "public",
-    "docs/icon.svg",
+    "docs",
     "README.md",
     "CHANGELOG.md",
     "LICENSE"
@@ -26,7 +26,12 @@
   "signalk": {
     "displayName": "Sailing Widgets",
     "appIcon": "./docs/icon.svg",
-    "screenshots": [],
+    "screenshots": [
+      "./docs/screenshots/autopilot-and-wind.jpg",
+      "./docs/screenshots/weather.jpg",
+      "./docs/screenshots/closeup-autopilot-wind.jpg",
+      "./docs/screenshots/closeup-weather.jpg"
+    ],
     "recommends": [
       "@signalk/freeboard-sk",
       "@signalk/open-meteo-provider",
@@ -37,6 +42,15 @@
     "node": ">=22"
   },
   "license": "MIT",
+  "author": "Ryan Hoitt",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/hoittr/signalk-sailing-widgets.git"
+  },
+  "homepage": "https://github.com/hoittr/signalk-sailing-widgets#readme",
+  "bugs": {
+    "url": "https://github.com/hoittr/signalk-sailing-widgets/issues"
+  },
   "devDependencies": {
     "jsdom": "^27.0.1"
   }

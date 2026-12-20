@@ -2,7 +2,7 @@
 
 ## 1.0.0
 
-First release.
+First release, for the Widget Panel in Freeboard-SK 3.6.0 and later (tested with Freeboard-SK 3.6.0 and Signal K Server 2.38.0).
 
 - Autopilot widget (2x2 and wide 2x1) for the server's default Autopilot v2 provider: -10, -1, +1, +10, Standby and Auto, with heading, target and rudder angle.
 - Wind widget (2x2): boat-relative dial with apparent and true wind needles and fading min/max bands. True wind is computed from apparent wind and boat speed when the instruments do not supply it.
