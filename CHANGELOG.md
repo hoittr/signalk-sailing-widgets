@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.2.0
+
+- Autopilot widget: heading and target are shown in degrees true (magnetic plus `navigation.magneticVariation`), marked °T. Without a variation reading they stay magnetic, marked °M. Pilots report both in magnetic; the course buttons are relative and unchanged.
+- Autopilot widget: messages (errors included) now cover the heading and target while they show, wrapping as needed, instead of being cut off; in the wide 2x1 widget a message used to push the heading and target out of the cell.
+
 ## 1.1.0
 
 - New Wind (small) widget, 1x1: the boat-relative wind dial with both needles, the fading bands and apparent wind speed, without the corner readouts or dial numbers.

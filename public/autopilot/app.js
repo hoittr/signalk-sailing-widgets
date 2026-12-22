@@ -1,5 +1,6 @@
 // Autopilot widget: shows the server's default autopilot (Autopilot v2 API) with
 // heading and rudder, and offers -10, -1, +1, +10, Standby and Auto.
+// Heading and target are shown true when the magnetic variation is known.
 //
 // Safety:
 //  - one tap sends one request; it is never retried, queued or repeated;
@@ -9,10 +10,11 @@
 import { connectHost } from '../shared/host.js'
 import {
   API, V1, POLL_MS, COMMAND_TIMEOUT_MS, pilotView, buttonRules, targetView, headingText, rudderBar,
-  freshValue, adjustCommand, AUTO, STANDBY, refusalText, noAnswerText
+  freshValue, reference, VARIATION_STALE_MS, adjustCommand, AUTO, STANDBY, refusalText, noAnswerText
 } from './logic.js'
 
-const SENSORS = { heading: 'navigation.headingMagnetic', rudder: 'steering.rudderAngle' }
+const SENSORS = { heading: 'navigation.headingMagnetic', rudder: 'steering.rudderAngle', variation: 'navigation.magneticVariation' }
+const KEY_OF = Object.fromEntries(Object.entries(SENSORS).map(([k, p]) => [p, k]))
 const REST_AFTER_MS = 2500 // ask over REST when the host's stream has been quiet this long
 
 export function mount() {
@@ -20,7 +22,7 @@ export function mount() {
   const $ = id => doc.getElementById(id)
   const card = $('card'), adjustButtons = [...doc.querySelectorAll('[data-step]')]
   let pilot = null, pilotAt = 0, busy = false, stopped = false, msgTimer, pollTimer
-  const sensor = { heading: { v: null, at: 0 }, rudder: { v: null, at: 0 } }
+  const sensor = { heading: { v: null, at: 0 }, rudder: { v: null, at: 0 }, variation: { v: null, at: 0 } }
 
   function say(text, error = false, ms = 4000) {
     const m = $('msg')
@@ -38,8 +40,10 @@ export function mount() {
     card.classList.toggle('standby', view.online && !view.engaged)
     $('state').textContent = view.online ? view.state : 'No connection'
 
-    $('hdg').textContent = headingText(freshValue(sensor.heading, now))
-    const target = targetView(view)
+    const variation = freshValue(sensor.variation, now, VARIATION_STALE_MS)
+    $('hdg').textContent = headingText(freshValue(sensor.heading, now), variation)
+    $('hdgRef').textContent = '°' + reference(variation)
+    const target = targetView(view, variation)
     $('tgtLabel').textContent = target.label
     $('tgt').textContent = target.text
 
@@ -122,7 +126,7 @@ export function mount() {
     paths: Object.values(SENSORS),
     onValue: ev => {
       if (typeof ev.value !== 'number') return
-      sensor[ev.path === SENSORS.rudder ? 'rudder' : 'heading'] = { v: ev.value, at: Date.now() }
+      sensor[KEY_OF[ev.path]] = { v: ev.value, at: Date.now() }
       render()
     }
   })
