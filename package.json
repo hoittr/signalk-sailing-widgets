@@ -1,6 +1,6 @@
 {
   "name": "signalk-sailing-widgets",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Autopilot, boat-relative wind and weather forecast widgets for the Freeboard-SK 3.6+ Widget Panel.",
   "main": "index.js",
   "files": [

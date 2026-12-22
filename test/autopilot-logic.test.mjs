@@ -11,6 +11,7 @@ test('constants', () => {
   assert.equal(L.POLL_MS, 1000)
   assert.equal(L.STALE_MS, 4000)
   assert.equal(L.SENSOR_STALE_MS, 10000)
+  assert.equal(L.VARIATION_STALE_MS, 3600000)
   assert.equal(L.COMMAND_TIMEOUT_MS, 5000)
   assert.equal(L.RUDDER_FULL_DEG, 35)
 })
@@ -70,8 +71,22 @@ test('buttonRules', () => {
   assert.deepEqual(L.buttonRules({ online: true, state: 'wind', engaged: true }, false), { adjust: true, auto: true, standby: true })
 })
 
+test('reference and toShown: true with a variation, magnetic without', () => {
+  assert.equal(L.reference(null), 'M')
+  assert.equal(L.reference(0), 'T')
+  assert.equal(L.reference(rad(-10.9)), 'T')
+  assert.equal(L.toShown(1, null), 1)
+  assert.equal(L.toShown(1, -0.2), 0.8)
+})
+
 test('targetView: compass target, wind angle in wind mode, dash when unknown', () => {
-  assert.deepEqual(L.targetView({ state: 'auto', target: 0.1 }), { label: 'Target', text: '006°' })
+  assert.deepEqual(L.targetView({ state: 'auto', target: 0.1 }), { label: 'Target', text: '006°M' })
+  // Magnetic 149.8° with 10.9° W variation is 138.9° true.
+  assert.deepEqual(L.targetView({ state: 'auto', target: rad(149.8) }, rad(-10.9)), { label: 'Target', text: '139°T' })
+  assert.deepEqual(L.targetView({ state: 'route', target: rad(5) }, rad(-10)), { label: 'Target', text: '355°T' })
+  // A wind angle is relative to the boat, so the variation does not apply.
+  assert.deepEqual(L.targetView({ state: 'wind', target: -0.1 }, rad(-10)), { label: 'Wind angle', text: '6° P' })
+  assert.deepEqual(L.targetView({ state: 'auto', target: null }, rad(-10)), { label: 'Target', text: '—' })
   assert.deepEqual(L.targetView({ state: 'wind', target: -0.1 }), { label: 'Wind angle', text: '6° P' })
   assert.deepEqual(L.targetView({ state: 'auto', target: null }), { label: 'Target', text: '—' })
   assert.deepEqual(L.targetView({ state: 'wind', target: undefined }), { label: 'Wind angle', text: '—' })
@@ -80,6 +95,9 @@ test('targetView: compass target, wind angle in wind mode, dash when unknown', (
 test('headingText', () => {
   assert.equal(L.headingText(null), '—')
   assert.equal(L.headingText(0.1), '006')
+  assert.equal(L.headingText(null, rad(-10)), '—')
+  assert.equal(L.headingText(rad(148.85), rad(-10.87)), '138')
+  assert.equal(L.headingText(rad(3), rad(-10)), '353')
 })
 
 test('rudderBar: half width at full rudder, drawn from the centre', () => {

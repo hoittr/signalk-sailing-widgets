@@ -23,7 +23,7 @@ The widgets use the Plotter Extensions API version 1 (`signalk-plotterext-bus`
 
 | Widget | Size | Shows |
 | --- | --- | --- |
-| **Autopilot** | 2x2 | Pilot state, magnetic heading, target (heading, or wind angle in wind mode), rudder angle bar, and the buttons −10, −1, +1, +10, Standby and Auto. |
+| **Autopilot** | 2x2 | Pilot state, heading and target in degrees true when `navigation.magneticVariation` is known (else magnetic, marked °M), or the wind angle in wind mode, rudder angle bar, and the buttons −10, −1, +1, +10, Standby and Auto. |
 | **Autopilot (wide)** | 2x1 | The same in one row, for the edge of the chart. |
 | **Wind** | 2x2 | A dial with the bow always up: apparent wind (amber) and true wind (blue) needles, each with a band showing how far it has swung recently (the band fades over about 30 s), red and green close-hauled zones, and AWA, AWS, TWA and TWS in knots. |
 | **Wind (small)** | 1x1 | The same dial, needles and bands with apparent wind speed in the middle, for a single cell. |

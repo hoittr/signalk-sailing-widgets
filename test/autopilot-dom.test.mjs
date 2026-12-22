@@ -14,6 +14,7 @@ const API = '/signalk/v2/api/vessels/self/autopilots/_default'
 const V1 = '/signalk/v1/api/vessels/self/'
 const HEADING = V1 + 'navigation/headingMagnetic'
 const RUDDER = V1 + 'steering/rudderAngle'
+const VARIATION = V1 + 'navigation/magneticVariation'
 const rad = d => d * Math.PI / 180
 
 const $ = id => document.getElementById(id)
@@ -25,13 +26,14 @@ const allButtons = () => [...adjustButtons(), $('auto'), $('standby')]
 let net, calls, widget, client
 const commands = () => calls.filter(c => c.method)
 const pilotPolls = () => calls.filter(c => c.url === API && !c.method)
-const sensorPolls = () => calls.filter(c => c.url === HEADING || c.url === RUDDER)
+const sensorPolls = () => calls.filter(c => c.url === HEADING || c.url === RUDDER || c.url === VARIATION)
 
 function route(url, opts) {
   if (opts.method) return net.command(url, opts)
   if (url === API) return net.pilot()
   if (url === HEADING) return net.heading()
   if (url === RUDDER) return net.rudder()
+  if (url === VARIATION) return net.variation()
   throw new Error(`unexpected fetch ${url}`)
 }
 
@@ -42,6 +44,7 @@ beforeEach(() => {
     pilot: () => reply({ state: 'auto', engaged: true, target: 0.1 }),
     heading: () => reply({ message: 'not found' }, 404),
     rudder: () => reply(null, 404),
+    variation: () => reply(null, 404),
     command: () => reply({ state: 'ok' })
   }
   calls = fakeFetch(route)
@@ -87,7 +90,8 @@ test('renders state, heading, compass target and a port rudder bar', async () =>
   assert.equal($('state').textContent, 'auto')
   assert.equal($('hdg').textContent, '006')
   assert.equal($('tgtLabel').textContent, 'Target')
-  assert.equal($('tgt').textContent, '006°')
+  assert.equal($('tgt').textContent, '006°M')
+  assert.equal($('hdgRef').textContent, '°M')
   assert.match($('rud').textContent, /^1[78]° P$/)
   const fill = $('fill')
   assert.equal(fill.style.width, '25%')
@@ -99,6 +103,45 @@ test('renders state, heading, compass target and a port rudder bar', async () =>
   assert.ok(!card.classList.contains('standby'))
   assert.ok($('auto').classList.contains('on'))
   assert.ok(!$('standby').classList.contains('on'))
+})
+
+test('with the magnetic variation known, heading and target are shown true', async () => {
+  pilotSays({ state: 'auto', engaged: true, target: rad(149.8) })
+  await start()
+  client.stream({ path: 'navigation.headingMagnetic', value: rad(148.85) })
+  assert.equal($('hdg').textContent, '149')
+  assert.equal($('hdgRef').textContent, '°M')
+  assert.equal($('tgt').textContent, '150°M')
+  client.stream({ path: 'navigation.magneticVariation', value: rad(-10.87) })
+  assert.equal($('hdg').textContent, '138')
+  assert.equal($('hdgRef').textContent, '°T')
+  assert.equal($('tgt').textContent, '139°T')
+  // A variation reading is used for up to an hour, then the widget goes back to magnetic.
+  for (let i = 0; i < 60; i++) {
+    client.stream({ path: 'navigation.headingMagnetic', value: rad(148.85) })
+    await advance(59000)
+  }
+  assert.equal($('hdgRef').textContent, '°T')
+  await advance(60000)
+  client.stream({ path: 'navigation.headingMagnetic', value: rad(148.85) })
+  assert.equal($('hdgRef').textContent, '°M')
+  assert.equal($('hdg').textContent, '149')
+})
+
+test('without a host stream, the variation comes from REST too', async () => {
+  net.heading = () => reply({ value: rad(5) })
+  net.variation = () => reply({ value: rad(-10) })
+  await start({ standalone: true })
+  assert.equal($('hdg').textContent, '355')
+  assert.equal($('hdgRef').textContent, '°T')
+  assert.equal($('tgt').textContent, '356°T')
+})
+
+test('messages show in the heading area, not squeezed into the state line', async () => {
+  await start()
+  const msg = $('msg')
+  assert.ok(msg.parentElement.classList.contains('headings'))
+  assert.equal(document.querySelector('header').contains(msg), false)
 })
 
 test('starboard rudder bar starts at the centre', async () => {
@@ -158,7 +201,7 @@ test('heading and rudder go stale after 10 s without readings', async () => {
 
 test('stream values update heading and rudder; non-numbers are ignored', async () => {
   await start()
-  assert.deepEqual(client.streamPaths, ['navigation.headingMagnetic', 'steering.rudderAngle'])
+  assert.deepEqual(client.streamPaths, ['navigation.headingMagnetic', 'steering.rudderAngle', 'navigation.magneticVariation'])
   client.stream({ path: 'navigation.headingMagnetic', value: rad(90) })
   assert.equal($('hdg').textContent, '090')
   client.stream({ path: 'navigation.headingMagnetic', value: null })
@@ -190,7 +233,7 @@ test('without a host stream, heading and rudder come from REST', async () => {
   assert.equal($('hdg').textContent, '011')
   assert.equal($('rud').textContent, '5° P')
   const first = sensorPolls()
-  assert.deepEqual(first.map(c => c.url), [HEADING, RUDDER])
+  assert.deepEqual(first.map(c => c.url), [HEADING, RUDDER, VARIATION])
   assert.equal(first[0].cache, 'no-store')
   assert.equal(first[0].credentials, 'same-origin')
   // Bad answers are skipped: a non-number value, a failed request.

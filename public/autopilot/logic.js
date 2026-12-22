@@ -7,6 +7,7 @@ export const V1 = '/signalk/v1/api/vessels/self/'
 export const POLL_MS = 1000
 export const STALE_MS = 4000 // autopilot data older than this counts as no connection
 export const SENSOR_STALE_MS = 10000 // heading and rudder older than this are hidden
+export const VARIATION_STALE_MS = 3600000 // variation changes slowly: a reading up to an hour old is used
 export const COMMAND_TIMEOUT_MS = 5000
 export const RUDDER_FULL_DEG = 35 // rudder angle drawn as a full bar
 
@@ -44,16 +45,22 @@ export function buttonRules({ online, state, engaged }, busy) {
   }
 }
 
+// Pilots report heading and target as magnetic. With the magnetic variation
+// known (radians, east positive) both are shown true, magnetic + variation;
+// without it both stay magnetic and are marked M, so the two always match.
+export const reference = variation => (variation === null ? 'M' : 'T')
+export const toShown = (magnetic, variation) => magnetic + (variation ?? 0)
+
 // Target line: in wind mode the target is a wind angle to one side.
-export function targetView({ state, target }) {
+export function targetView({ state, target }, variation = null) {
   const wind = state === 'wind'
   return {
     label: wind ? 'Wind angle' : 'Target',
-    text: typeof target !== 'number' ? '—' : wind ? side(target) : compass(target)
+    text: typeof target !== 'number' ? '—' : wind ? side(target) : compass(toShown(target, variation)) + reference(variation)
   }
 }
 
-export const headingText = h => (h === null ? '—' : compass(h).slice(0, -1))
+export const headingText = (h, variation = null) => (h === null ? '—' : compass(toShown(h, variation)).slice(0, -1))
 
 // Rudder bar: a fill from the centre, to the left for port. null when unknown.
 export function rudderBar(r) {
